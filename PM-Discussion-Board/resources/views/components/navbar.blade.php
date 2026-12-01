@@ -17,8 +17,8 @@
                     </button>
                 </form>
             @else
-                <a href="{{ route('login') }}" class="theatre-nav-link">Log in</a>
-                <a href="{{ route('register') }}" class="theatre-action theatre-action--ghost">
+                <a href="{{ route('login') }}" class="theatre-nav-link" data-auth-switch="login">Log in</a>
+                <a href="{{ route('register') }}" class="theatre-action theatre-action--ghost" data-auth-switch="register">
                     Register
                 </a>
             @endauth

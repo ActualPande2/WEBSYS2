@@ -12,6 +12,7 @@
     </head>
     <body class="world-body" data-state="black">
         <x-navbar />
+        <x-auth-panel :initial-mode="$authMode" :initial-open="$authOpen" />
 
         <main class="world-page" data-world-page data-ready="false" aria-busy="true">
             <h1 class="visually-hidden">Project Moon: The World Tree</h1>

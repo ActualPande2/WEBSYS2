@@ -10,20 +10,28 @@ use App\Http\Controllers\ThreadController;
 use App\Http\Controllers\ThreadVoteController;
 use App\Http\Controllers\UserProfileController;
 use App\Models\Category;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Route;
 use Illuminate\View\View;
 
 Route::get('/', function (): View {
     $communities = Category::query()->orderBy('name')->get()->keyBy('name');
+    $requestedAuthMode = request()->query('auth');
+    $authOpen = in_array($requestedAuthMode, ['login', 'register'], true);
+    $authMode = $authOpen ? $requestedAuthMode : 'login';
 
-    return view('welcome', compact('communities'));
+    return view('welcome', compact('communities', 'authMode', 'authOpen'));
 })->name('home');
 
 Route::middleware('guest')->group(function () {
-    Route::get('/register', [RegisteredUserController::class, 'create'])->name('register');
+    Route::get('/register', function (): RedirectResponse {
+        return redirect()->route('home', ['auth' => 'register']);
+    })->name('register');
     Route::post('/register', [RegisteredUserController::class, 'store'])->name('register.store');
 
-    Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
+    Route::get('/login', function (): RedirectResponse {
+        return redirect()->route('home', ['auth' => 'login']);
+    })->name('login');
     Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
 });
 

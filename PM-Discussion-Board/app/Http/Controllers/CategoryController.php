@@ -18,6 +18,11 @@ class CategoryController extends Controller
 
     public function show(Category $category): View
     {
+        $otherCommunities = Category::query()
+            ->where('id', '!=', $category->getKey())
+            ->orderBy('name')
+            ->get();
+
         $threads = $category->threads()
             ->with([
                 'user',
@@ -36,6 +41,6 @@ class CategoryController extends Controller
             ->latest()
             ->paginate(15);
 
-        return view('categories.show', compact('category', 'threads'));
+        return view('categories.show', compact('category', 'otherCommunities', 'threads'));
     }
 }

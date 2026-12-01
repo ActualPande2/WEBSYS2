@@ -1,4 +1,5 @@
 import './world-tree.js';
+import './auth-panel.js';
 
 // Draw each reply tree's rail only as far as its last direct child card.
 const drawReplyConnectors = () => {
